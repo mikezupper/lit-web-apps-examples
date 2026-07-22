@@ -1,0 +1,1364 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/ui-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A themable button. Variants and sizes are reflected attributes (styling\nhooks for consumers); the loading state is an ElementInternals custom\nstate, so consumers can target `ui-button:state(loading)` with zero\nattribute churn.\n\nTheming: consumes `--ui-*` tokens only (see tokens.css).\n\n`type=\"submit\"` / `type=\"reset\"` participate in the nearest light-DOM\nform via `requestSubmit()` / `reset()` — shadow DOM does not swallow it.",
+          "name": "UiButton",
+          "cssParts": [
+            {
+              "description": "The inner native `<button>`.",
+              "name": "base"
+            },
+            {
+              "description": "The `<span>` wrapping the default slot.",
+              "name": "label"
+            },
+            {
+              "description": "The loading spinner (rendered only while `loading`).",
+              "name": "spinner"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button label.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon or adornment.",
+              "name": "start"
+            },
+            {
+              "description": "Trailing icon or adornment.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "UiButtonVariant"
+              },
+              "default": "'primary'",
+              "description": "Visual variant. Reflected so consumers can select `ui-button[variant='danger']`.",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "UiButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size. Reflected styling hook.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the spinner and blocks activation. Exposed as the custom state\n`:state(loading)` via ElementInternals rather than a reflected attribute.",
+              "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "UiButtonType"
+              },
+              "default": "'button'",
+              "description": "Form behavior on activation: 'button' (default), 'submit', or 'reset'.",
+              "attribute": "type"
+            },
+            {
+              "kind": "method",
+              "name": "#onClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "UiButtonVariant"
+              },
+              "default": "'primary'",
+              "description": "Visual variant. Reflected so consumers can select `ui-button[variant='danger']`.",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "UiButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size. Reflected styling hook.",
+              "fieldName": "size"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the spinner and blocks activation. Exposed as the custom state\n`:state(loading)` via ElementInternals rather than a reflected attribute.",
+              "fieldName": "loading"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "UiButtonType"
+              },
+              "default": "'button'",
+              "description": "Form behavior on activation: 'button' (default), 'submit', or 'reset'.",
+              "fieldName": "type"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "Set while `loading` is true; target with `ui-button:state(loading)`.",
+              "name": "loading"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ui-button",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiButton",
+          "declaration": {
+            "name": "UiButton",
+            "module": "src/ui-button.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-button",
+          "declaration": {
+            "name": "UiButton",
+            "module": "src/ui-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/ui-card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A structural card with header/media/body/footer regions. Purely\ncompositional — no reactive properties, just slots, parts, and\ncontainer-query responsive padding: the card responds to ITS OWN width\n(sidebar vs. main column), never the viewport.\n\nEmpty regions collapse automatically via `:host(:has([slot=...]))` —\npure CSS, SSR-safe, no slotchange bookkeeping.\n\nTheming: consumes `--ui-*` tokens only (see tokens.css).",
+          "name": "UiCard",
+          "cssParts": [
+            {
+              "description": "Outer wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "Header region.",
+              "name": "header"
+            },
+            {
+              "description": "Media region.",
+              "name": "media"
+            },
+            {
+              "description": "Body region.",
+              "name": "body"
+            },
+            {
+              "description": "Footer region.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Card title area.",
+              "name": "header"
+            },
+            {
+              "description": "Full-bleed media (image/video) above the header.",
+              "name": "media"
+            },
+            {
+              "description": "Card body content.",
+              "name": ""
+            },
+            {
+              "description": "Action row.",
+              "name": "footer"
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ui-card",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiCard",
+          "declaration": {
+            "name": "UiCard",
+            "module": "src/ui-card.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-card",
+          "declaration": {
+            "name": "UiCard",
+            "module": "src/ui-card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/ui-dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog wrapping the native `<dialog>` element: real top layer,\nnative focus trapping, inert background, Escape handling — no portal, no\nfocus-trap library.\n\nOpen imperatively (`el.showModal()` / `el.close()`) or declaratively via\nthe reflected `open` attribute. Set `light-dismiss` to opt in to native\nclick-outside closing (`closedby=\"any\"`).\n\nStyle the scrim from outside via `ui-dialog::part(dialog)::backdrop`;\nby default it uses the `--ui-backdrop` token.\n\nTheming: consumes `--ui-*` tokens only (see tokens.css).",
+          "name": "UiDialog",
+          "cssParts": [
+            {
+              "description": "The native `<dialog>` (also the `::backdrop` hook).",
+              "name": "dialog"
+            },
+            {
+              "description": "Header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "Body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "Footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Dialog title area.",
+              "name": "header"
+            },
+            {
+              "description": "Dialog body content.",
+              "name": ""
+            },
+            {
+              "description": "Action row (buttons).",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the dialog is open. Reflected; setting it programmatically\ncalls showModal()/close() on the native element.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Opt in to native light dismiss: clicking the backdrop closes the\ndialog (`closedby=\"any\"` on the native element).",
+              "attribute": "light-dismiss"
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Return value from the last close, mirroring HTMLDialogElement."
+            },
+            {
+              "kind": "field",
+              "name": "_dialog",
+              "type": {
+                "text": "HTMLDialogElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "showModal",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the dialog as a modal (top layer, inert background)."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Closes the dialog, optionally with a return value."
+            },
+            {
+              "kind": "method",
+              "name": "#onClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{returnValue: string}>"
+              },
+              "description": "After the dialog closes (Escape, light dismiss, or close()). Composed, unlike the native close event, so it crosses shadow boundaries.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the dialog is open. Reflected; setting it programmatically\ncalls showModal()/close() on the native element.",
+              "fieldName": "open"
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Opt in to native light dismiss: clicking the backdrop closes the\ndialog (`closedby=\"any\"` on the native element).",
+              "fieldName": "lightDismiss"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ui-dialog",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiDialog",
+          "declaration": {
+            "name": "UiDialog",
+            "module": "src/ui-dialog.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-dialog",
+          "declaration": {
+            "name": "UiDialog",
+            "module": "src/ui-dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/ui-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A fully form-associated text input (FACE). Participates in native forms\nvia ElementInternals: appears in FormData, blocks submit when invalid,\nresets with the form, restores after bfcache/autofill, and works with\n`<label for>`.\n\nValidity mirrors `required` / `minlength` / `pattern` through\n`setValidity()`, so `form.reportValidity()` and `:user-invalid` behave\nexactly like they do for native inputs.\n\nTheming: consumes `--ui-*` tokens only (see tokens.css).",
+          "name": "UiInput",
+          "cssParts": [
+            {
+              "description": "The rendered `<label>`.",
+              "name": "label"
+            },
+            {
+              "description": "The inner native `<input>`.",
+              "name": "input"
+            },
+            {
+              "description": "Wrapper around the help slot.",
+              "name": "help"
+            },
+            {
+              "description": "Wrapper around the error slot.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Persistent help text below the control.",
+              "name": "help"
+            },
+            {
+              "description": "Error content, revealed (pure CSS) only while `:user-invalid`.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Opt in to native form participation."
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#defaultValue",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name (reflected — the form reads the content attribute).",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Current value; what the form submits.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "UiInputType"
+              },
+              "default": "'text'",
+              "description": "Input type.",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label rendered inside the shadow root (same-root a11y).",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Placeholder text.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Constraint: value must be non-empty.",
+              "attribute": "required"
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Constraint: minimum length. 0 disables the check.",
+              "attribute": "minlength"
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Constraint: regular expression the whole value must match.",
+              "attribute": "pattern"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disabled state (also driven by fieldset via formDisabledCallback).",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The element's ValidityState, mirroring native inputs.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The current validation message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncValidity",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#onInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "InputEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Called when the owning form resets."
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Called on bfcache navigation / browser autofill restore."
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Called when an ancestor fieldset/form disables us."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{value: string}>"
+              },
+              "description": "On every keystroke.",
+              "name": "ui-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{value: string}>"
+              },
+              "description": "When the value is committed (blur/Enter).",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name (reflected — the form reads the content attribute).",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Current value; what the form submits.",
+              "fieldName": "value"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "UiInputType"
+              },
+              "default": "'text'",
+              "description": "Input type.",
+              "fieldName": "type"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label rendered inside the shadow root (same-root a11y).",
+              "fieldName": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Placeholder text.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Constraint: value must be non-empty.",
+              "fieldName": "required"
+            },
+            {
+              "name": "minlength",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Constraint: minimum length. 0 disables the check.",
+              "fieldName": "minlength"
+            },
+            {
+              "name": "pattern",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Constraint: regular expression the whole value must match.",
+              "fieldName": "pattern"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disabled state (also driven by fieldset via formDisabledCallback).",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ui-input",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiInput",
+          "declaration": {
+            "name": "UiInput",
+            "module": "src/ui-input.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-input",
+          "declaration": {
+            "name": "UiInput",
+            "module": "src/ui-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/ui-select.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A form-associated dropdown (FACE). Options are declared as light-DOM\nnative `<option>` children — markup-only usage, no JS required:\n\n```html\n<ui-select name=\"plan\" label=\"Plan\" required>\n  <option value=\"free\">Free</option>\n  <option value=\"pro\">Pro</option>\n</ui-select>\n```\n\nThe listbox is rendered with the Popover API: it lives in the top layer,\nso it escapes overflow/z-index/shadow clipping with NO portal. Positioning\nuses CSS anchor positioning with automatic flip fallbacks. Light dismiss\nand Escape come free with `popover`.\n\nKeyboard: ArrowDown/ArrowUp/Home/End move the active option, Enter/Space\ncommit, Escape closes. Default host semantics are set through\n`ElementInternals` (`role`, `ariaExpanded`, `ariaRequired`).\n\nTheming: consumes `--ui-*` tokens only (see tokens.css).",
+          "name": "UiSelect",
+          "cssParts": [
+            {
+              "description": "The rendered `<label>`.",
+              "name": "label"
+            },
+            {
+              "description": "The button that opens the listbox.",
+              "name": "trigger"
+            },
+            {
+              "description": "The `<span>` showing the selected label / placeholder.",
+              "name": "value"
+            },
+            {
+              "description": "The popover listbox container.",
+              "name": "listbox"
+            },
+            {
+              "description": "Each rendered option.",
+              "name": "option"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Native `<option>` elements defining the choices (kept hidden; they are data, not presentation).",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Opt in to native form participation."
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#defaultValue",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Currently selected option value; what the form submits.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label rendered inside the shadow root.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Select an option'",
+              "description": "Text shown while nothing is selected.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Constraint: a value must be selected before the form submits.",
+              "attribute": "required"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disabled state.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_options",
+              "type": {
+                "text": "UiSelectOption[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "_open",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_activeIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "_displayLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "Label of the currently selected option — derived in willUpdate."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement | undefined"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#listbox",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onToggle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onTriggerKeydown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#nextEnabled",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'combobox'"
+            },
+            {
+              "kind": "field",
+              "name": "ariaHasPopup",
+              "type": {
+                "text": "string"
+              },
+              "default": "'listbox'"
+            },
+            {
+              "kind": "field",
+              "name": "ariaExpanded",
+              "type": {
+                "text": "string"
+              },
+              "default": "'false'"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{value: string}>"
+              },
+              "description": "When an option is committed.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name.",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Currently selected option value; what the form submits.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label rendered inside the shadow root.",
+              "fieldName": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Select an option'",
+              "description": "Text shown while nothing is selected.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Constraint: a value must be selected before the form submits.",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disabled state.",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ui-select",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSelect",
+          "declaration": {
+            "name": "UiSelect",
+            "module": "src/ui-select.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-select",
+          "declaration": {
+            "name": "UiSelect",
+            "module": "src/ui-select.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

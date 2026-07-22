@@ -1,0 +1,67 @@
+{
+  "name": "@lit-ui/core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A small design-system package built with Lit — standard custom elements that outlive framework choices. Themed entirely through --ui-* tokens, form-associated via ElementInternals, SSR-safe.",
+  "customElements": "custom-elements.json",
+  "files": [
+    "dist",
+    "tokens.css",
+    "custom-elements.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./button.js": {
+      "types": "./dist/ui-button.d.ts",
+      "default": "./dist/ui-button.js"
+    },
+    "./input.js": {
+      "types": "./dist/ui-input.d.ts",
+      "default": "./dist/ui-input.js"
+    },
+    "./select.js": {
+      "types": "./dist/ui-select.d.ts",
+      "default": "./dist/ui-select.js"
+    },
+    "./dialog.js": {
+      "types": "./dist/ui-dialog.d.ts",
+      "default": "./dist/ui-dialog.js"
+    },
+    "./card.js": {
+      "types": "./dist/ui-card.d.ts",
+      "default": "./dist/ui-card.js"
+    },
+    "./tokens.css": "./tokens.css",
+    "./custom-elements.json": "./custom-elements.json"
+  },
+  "sideEffects": [
+    "./dist/ui-button.js",
+    "./dist/ui-input.js",
+    "./dist/ui-select.js",
+    "./dist/ui-dialog.js",
+    "./dist/ui-card.js",
+    "./dist/index.js"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "manifest": "custom-elements-manifest analyze --litelement --globs \"src/ui-*.ts\""
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.10.4",
+    "@lit-labs/ssr": "^4.1.0",
+    "@types/node": "^24.13.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10"
+  }
+}

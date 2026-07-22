@@ -1,0 +1,104 @@
+/* Global stylesheet — modern-css architecture: layered, token-driven,
+   perceptual color, both themes from the first commit. Components read the
+   custom properties (they inherit through shadow roots). */
+
+@layer reset, tokens, base;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+  p,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* One brand hue; everything derived perceptually. */
+    --hue: 262;
+    --brand: oklch(58% 0.18 var(--hue));
+    --brand-hover: oklch(from var(--brand) calc(l - 0.07) c h);
+    --on-brand: oklch(98% 0.01 var(--hue));
+    --danger: light-dark(oklch(54% 0.19 25), oklch(68% 0.17 25));
+
+    --surface: light-dark(
+      oklch(97.5% 0.006 var(--hue)),
+      oklch(19% 0.015 var(--hue))
+    );
+    --surface-sunken: light-dark(
+      oklch(94.5% 0.008 var(--hue)),
+      oklch(16% 0.012 var(--hue))
+    );
+    --surface-raised: light-dark(oklch(100% 0 0), oklch(24% 0.018 var(--hue)));
+    --text: light-dark(oklch(24% 0.02 var(--hue)), oklch(93% 0.01 var(--hue)));
+    --text-muted: color-mix(in oklch, var(--text) 64%, var(--surface));
+    --text-faint: color-mix(in oklch, var(--text) 38%, var(--surface));
+    --border: color-mix(in oklch, var(--text) 13%, var(--surface));
+
+    --space: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+    --step-2: clamp(1.35rem, 1.2rem + 0.8vw, 1.8rem);
+
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px oklch(20% 0.02 var(--hue) / 0.07);
+    --shadow:
+      0 1px 2px oklch(20% 0.02 var(--hue) / 0.08),
+      0 8px 24px oklch(20% 0.02 var(--hue) / 0.12);
+  }
+}
+
+@layer base {
+  body {
+    min-block-size: 100dvh;
+    background: var(--surface);
+    color: var(--text);
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: color-mix(in oklch, var(--text) 30%, transparent)
+      transparent;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--brand) 30%, transparent);
+  }
+
+  /* Pre-upgrade skeleton: reserve space, avoid a flash of nothing. */
+  task-board:not(:defined) {
+    display: block;
+    min-block-size: 60dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

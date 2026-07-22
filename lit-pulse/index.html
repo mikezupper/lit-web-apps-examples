@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>lit-pulse — real-time ops dashboard</title>
+    <script>
+      // Theme init before first paint (dark is the default look).
+      const stored = localStorage.getItem('lit-pulse-theme');
+      if (stored === 'light' || stored === 'dark') {
+        document.documentElement.dataset.theme = stored;
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <pulse-app></pulse-app>
+  </body>
+</html>

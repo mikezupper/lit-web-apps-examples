@@ -1,0 +1,31 @@
+{
+  "name": "lit-shop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Storefront sample built with the lit-web-apps skill — SSG, SSR, and CSR from one route table, defer-hydration islands, signals cart, FACE checkout.",
+  "scripts": {
+    "dev": "tsx server/dev.ts",
+    "build": "vite build && tsx scripts/prerender.ts",
+    "start": "tsx server/prod.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.11",
+    "@lit-labs/signals": "^0.3.0",
+    "@lit-labs/ssr": "^4.1.0",
+    "@lit-labs/ssr-client": "^1.1.8",
+    "@lit/context": "^1.1.6",
+    "@lit/task": "^1.0.3",
+    "hono": "^4.12.31",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10"
+  }
+}

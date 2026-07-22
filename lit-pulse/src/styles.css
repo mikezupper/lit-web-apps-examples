@@ -1,0 +1,92 @@
+/* lit-pulse global stylesheet — modern-css architecture.
+ * Layered, token-driven, oklch + light-dark(). Dark is the default look;
+ * light is selected via the header toggle (html[data-theme="light"]).
+ * Components pull tokens through the shadow boundary via inheritance. */
+
+@layer reset, tokens, base;
+
+/* Viz tokens are REGISTERED so getComputedStyle() returns a resolved color
+ * (light-dark()/oklch collapse to an absolute value) — the canvas renderers
+ * read these at draw time. */
+@property --series-1 { syntax: '<color>'; inherits: true; initial-value: #3987e5; }
+@property --series-2 { syntax: '<color>'; inherits: true; initial-value: #d95926; }
+@property --viz-grid { syntax: '<color>'; inherits: true; initial-value: #262d34; }
+@property --viz-axis { syntax: '<color>'; inherits: true; initial-value: #3a424b; }
+@property --viz-muted { syntax: '<color>'; inherits: true; initial-value: #898781; }
+@property --surface-raised { syntax: '<color>'; inherits: true; initial-value: #191f25; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #3987e5; }
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  img, picture, video, canvas, svg { display: block; max-inline-size: 100%; }
+  input, button, textarea, select { font: inherit; }
+  p, h1, h2, h3, h4 { overflow-wrap: break-word; }
+}
+
+@layer tokens {
+  :root {
+    /* Dark by default; the toggle stamps data-theme="light". */
+    color-scheme: dark;
+
+    --hue: 250;
+    --surface: light-dark(oklch(0.972 0.004 var(--hue)), oklch(0.19 0.012 var(--hue)));
+    --surface-raised: light-dark(oklch(0.995 0.002 var(--hue)), oklch(0.235 0.014 var(--hue)));
+    --text: light-dark(oklch(0.23 0.015 var(--hue)), oklch(0.93 0.008 var(--hue)));
+    --text-muted: color-mix(in oklch, var(--text) 62%, var(--surface));
+    --border: color-mix(in oklch, var(--text) 14%, var(--surface));
+
+    /* Accent = categorical slot 1 (validated dataviz palette). */
+    --accent: light-dark(#2a78d6, #3987e5);
+    --accent-hover: oklch(from var(--accent) calc(l - 0.07) c h);
+
+    /* Chart series + chrome (validated for both surfaces — see README). */
+    --series-1: light-dark(#2a78d6, #3987e5);
+    --series-2: light-dark(#eb6834, #d95926);
+    --viz-grid: light-dark(#e5e6e3, #262d34);
+    --viz-axis: light-dark(#c6c7c4, #3a424b);
+    --viz-muted: #898781;
+
+    /* Status palette (fixed, never themed; always paired with a label). */
+    --status-good: #0ca30c;
+    --status-warn: #fab219;
+    --status-critical: #d03b3b;
+
+    --space: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+    --step-0: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+    --step-1: clamp(1.17rem, 1.05rem + 0.6vw, 1.5rem);
+    --step-2: clamp(1.46rem, 1.25rem + 1.1vw, 2.1rem);
+
+    --radius: 12px;
+    --shadow:
+      0 1px 2px oklch(0.15 0.02 var(--hue) / 0.25),
+      0 8px 24px oklch(0.15 0.02 var(--hue) / 0.18);
+
+    --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+  }
+
+  :root[data-theme='light'] { color-scheme: light; }
+}
+
+@layer base {
+  body {
+    background: var(--surface);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    accent-color: var(--accent);
+    scrollbar-color: color-mix(in oklch, var(--text) 30%, var(--surface)) transparent;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent) 30%, var(--surface));
+  }
+
+  /* App shell skeleton before the element definition loads. */
+  pulse-app { display: block; min-block-size: 100dvh; }
+  pulse-app:not(:defined) {
+    visibility: hidden;
+  }
+}

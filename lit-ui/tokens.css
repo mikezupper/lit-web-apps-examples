@@ -1,0 +1,106 @@
+/*
+ * @lit-ui/core — theming contract.
+ *
+ * Every component consumes var(--ui-*) tokens ONLY; no component ships a
+ * hardcoded brand value. Apps theme the whole system by overriding these
+ * custom properties (globally at :root, or scoped to any subtree — inherited
+ * custom properties pierce shadow roots).
+ *
+ * The sheet is layered so any un-layered app CSS overrides it by default.
+ * All color is oklch; light/dark is automatic via color-scheme + light-dark().
+ */
+
+@layer ui-tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* ------------------------------------------------------------------ *
+     * Brand: one hue, everything derived. Override --ui-hue to rebrand.  *
+     * ------------------------------------------------------------------ */
+    --ui-hue: 262;
+
+    /* Accent scale — perceptually even oklch lightness ramp. */
+    --ui-accent-1: oklch(97.5% 0.013 var(--ui-hue));
+    --ui-accent-2: oklch(94% 0.03 var(--ui-hue));
+    --ui-accent-3: oklch(88% 0.06 var(--ui-hue));
+    --ui-accent-4: oklch(78% 0.11 var(--ui-hue));
+    --ui-accent-5: oklch(67% 0.165 var(--ui-hue));
+    --ui-accent-6: oklch(56% 0.21 var(--ui-hue));
+    --ui-accent-7: oklch(48% 0.19 var(--ui-hue));
+    --ui-accent-8: oklch(40% 0.15 var(--ui-hue));
+    --ui-accent-9: oklch(30% 0.1 var(--ui-hue));
+
+    /* Semantic color roles — scheme-aware via light-dark(). */
+    --ui-color-accent: light-dark(var(--ui-accent-6), var(--ui-accent-4));
+    --ui-color-accent-hover: light-dark(var(--ui-accent-7), var(--ui-accent-3));
+    --ui-color-accent-active: light-dark(var(--ui-accent-8), var(--ui-accent-2));
+    --ui-color-on-accent: light-dark(oklch(99% 0.005 var(--ui-hue)), oklch(22% 0.05 var(--ui-hue)));
+    --ui-color-accent-subtle: light-dark(var(--ui-accent-1), oklch(28% 0.05 var(--ui-hue)));
+
+    --ui-color-danger: light-dark(oklch(53% 0.2 27), oklch(70% 0.17 24));
+    --ui-color-danger-hover: light-dark(oklch(46% 0.19 27), oklch(76% 0.14 24));
+    --ui-color-on-danger: light-dark(oklch(99% 0.004 27), oklch(24% 0.07 27));
+
+    /* Neutrals — tinted with the brand hue, never pure gray. */
+    --ui-color-surface: light-dark(oklch(99% 0.004 var(--ui-hue)), oklch(17% 0.015 var(--ui-hue)));
+    --ui-color-surface-raised: light-dark(oklch(100% 0 0), oklch(22% 0.02 var(--ui-hue)));
+    --ui-color-text: light-dark(oklch(23% 0.02 var(--ui-hue)), oklch(93% 0.01 var(--ui-hue)));
+    --ui-color-text-muted: color-mix(in oklch, var(--ui-color-text) 64%, var(--ui-color-surface));
+    --ui-color-border: color-mix(in oklch, var(--ui-color-text) 16%, var(--ui-color-surface));
+    --ui-color-border-strong: color-mix(in oklch, var(--ui-color-text) 32%, var(--ui-color-surface));
+
+    --ui-color-focus-ring: var(--ui-color-accent);
+    --ui-backdrop: oklch(20% 0.02 var(--ui-hue) / 0.45);
+
+    /* ------------------------------------------------------------------ *
+     * Space scale.                                                       *
+     * ------------------------------------------------------------------ */
+    --ui-space-1: 0.25rem;
+    --ui-space-2: 0.5rem;
+    --ui-space-3: 0.75rem;
+    --ui-space-4: 1rem;
+    --ui-space-5: 1.5rem;
+    --ui-space-6: 2rem;
+
+    /* ------------------------------------------------------------------ *
+     * Radius.                                                            *
+     * ------------------------------------------------------------------ */
+    --ui-radius-sm: 6px;
+    --ui-radius-md: 10px;
+    --ui-radius-lg: 16px;
+    --ui-radius-full: 999px;
+
+    /* ------------------------------------------------------------------ *
+     * Typography.                                                        *
+     * ------------------------------------------------------------------ */
+    --ui-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --ui-text-sm: 0.875rem;
+    --ui-text-md: 1rem;
+    --ui-text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+    --ui-leading: 1.5;
+    --ui-weight-regular: 400;
+    --ui-weight-medium: 500;
+    --ui-weight-semibold: 600;
+
+    /* ------------------------------------------------------------------ *
+     * Elevation — layered low-opacity shadows (contact + ambient).       *
+     * ------------------------------------------------------------------ */
+    --ui-shadow-1:
+      0 1px 2px oklch(20% 0.02 var(--ui-hue) / 0.08),
+      0 4px 12px oklch(20% 0.02 var(--ui-hue) / 0.08);
+    --ui-shadow-2:
+      0 2px 4px oklch(20% 0.02 var(--ui-hue) / 0.1),
+      0 12px 32px oklch(20% 0.02 var(--ui-hue) / 0.14);
+
+    /* Motion. */
+    --ui-transition-fast: 150ms ease-out;
+    --ui-transition-slow: 250ms ease-out;
+  }
+
+  /* Registered so the brand hue itself can be animated/transitioned. */
+  @property --ui-hue {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 262;
+  }
+}

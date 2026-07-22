@@ -1,0 +1,102 @@
+/* Design tokens — the theming contract. Components consume var(--*) only. */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --border: #dcdfe4;
+  --text: #1a1c20;
+  --muted: #5b6169;
+  --accent: #324fff;
+  --accent-contrast: #ffffff;
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  --bg: #101216;
+  --surface: #1a1d23;
+  --border: #2c313a;
+  --text: #e8eaed;
+  --muted: #9aa2ad;
+  --accent: #7c93ff;
+  --accent-contrast: #0e1230;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Hide not-yet-defined islands' unstyled flash is unnecessary — they're
+   server-rendered with styles in their declarative shadow roots. This rule
+   guards any FUTURE client-only elements. */
+:not(:defined) {
+  visibility: hidden;
+}
+/* Islands are pre-rendered with DSD — keep them visible before definition. */
+theme-toggle:not(:defined),
+docs-search:not(:defined) {
+  visibility: visible;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.site-header .brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+  margin-right: auto;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--accent);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 4rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Theme-toggle icon selection — global CSS reaches into the island via
+   ::part(), so its template stays static (no hydration-mismatch risk). */
+html:not([data-theme='dark']) theme-toggle::part(moon) {
+  display: none;
+}
+html[data-theme='dark'] theme-toggle::part(sun) {
+  display: none;
+}
+
+/* Free MPA page transitions in supporting browsers. */
+@view-transition {
+  navigation: auto;
+}

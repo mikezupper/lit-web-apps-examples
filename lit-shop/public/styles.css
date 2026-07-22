@@ -1,0 +1,147 @@
+/* lit-shop global stylesheet — modern platform CSS.
+   Layered, token-driven, logical properties, oklch + light-dark() throughout.
+   Component-internal styles live in each element's constructable stylesheet
+   and consume these inherited tokens. */
+
+@layer reset, tokens, base, layout, components;
+
+/* ---------- 1. Reset ---------- */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  img, picture, video, canvas, svg { display: block; max-inline-size: 100%; }
+  input, button, textarea, select { font: inherit; }
+  p, h1, h2, h3, h4 { overflow-wrap: break-word; }
+}
+
+/* ---------- 2. Design tokens ---------- */
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* One brand hue; every color derives from it. */
+    --hue: 40; /* warm copper-orange */
+    --brand: light-dark(oklch(62% 0.16 var(--hue)), oklch(74% 0.15 var(--hue)));
+    --brand-hover: oklch(from var(--brand) calc(l - 0.07) c h);
+    --brand-contrast: light-dark(oklch(99% 0.01 var(--hue)), oklch(20% 0.04 var(--hue)));
+    --danger: light-dark(oklch(55% 0.19 25), oklch(70% 0.17 25));
+
+    --surface: light-dark(oklch(98.5% 0.006 var(--hue)), oklch(19% 0.012 var(--hue)));
+    --surface-raised: light-dark(oklch(100% 0 0), oklch(23.5% 0.015 var(--hue)));
+    --text: light-dark(oklch(24% 0.02 var(--hue)), oklch(92% 0.008 var(--hue)));
+    --text-muted: color-mix(in oklch, var(--text) 62%, var(--surface));
+    --border: color-mix(in oklch, var(--text) 14%, var(--surface));
+
+    --space: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+    --radius: 12px;
+    --shadow: 0 1px 2px oklch(20% 0.02 var(--hue) / 0.08),
+              0 8px 24px oklch(20% 0.02 var(--hue) / 0.10);
+  }
+}
+
+/* ---------- 3. Base ---------- */
+@layer base {
+  body {
+    background: var(--surface);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.15; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  ::selection { background: color-mix(in oklch, var(--brand) 30%, transparent); }
+  a { color: var(--brand); }
+
+  /* Avoid FOUC for client-only elements while their definitions load… */
+  :not(:defined) { visibility: hidden; }
+  /* …but islands arrive server-rendered with Declarative Shadow DOM:
+     they are fully painted before their definitions load. Keep them visible. */
+  cart-badge:not(:defined),
+  shop-search:not(:defined),
+  add-to-cart:not(:defined) {
+    visibility: visible;
+  }
+}
+
+/* ---------- 4. Document chrome (light-DOM header/footer) ---------- */
+@layer layout {
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.7rem var(--space);
+    border-block-end: 1px solid var(--border);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    background: color-mix(in oklch, var(--surface) 86%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .site-header .brand {
+    font-weight: 750;
+    font-size: 1.05rem;
+    text-decoration: none;
+    color: var(--text);
+    margin-inline-end: auto;
+  }
+  .site-header nav {
+    display: flex;
+    gap: 0.9rem;
+  }
+  .site-header nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .site-header nav a:hover {
+    color: var(--brand);
+  }
+  /* :has() — when the search island's popup is open (it renders a <ul>),
+     lift the whole header above page content emphatically. */
+  .site-header:has(shop-search:focus-within) {
+    z-index: 30;
+  }
+
+  .site-footer {
+    border-block-start: 1px solid var(--border);
+    margin-block-start: 4rem;
+    padding: 1.5rem var(--space);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+  .site-footer p {
+    max-inline-size: 60ch;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 40rem) {
+    .site-header nav { display: none; }
+  }
+}
+
+/* ---------- 5. Cross-document view transitions (Tier C enhancement) ----- */
+/* MPA navigations between SSG/SSR pages animate; product tiles morph via
+   per-product view-transition-name set inline on the figures. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+/* ---------- 6. Reduced motion kill-switch ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

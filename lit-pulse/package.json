@@ -1,0 +1,26 @@
+{
+  "name": "lit-pulse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Real-time ops dashboard built with the lit-web-apps skill — CSR showcase: 10k+ virtualized rows, fine-grained signal updates, canvas charts",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lit-labs/observers": "^2.0.6",
+    "@lit-labs/signals": "^0.1.3",
+    "@lit-labs/virtualizer": "^2.1.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10"
+  }
+}

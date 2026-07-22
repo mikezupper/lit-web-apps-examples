@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@lit-ui/core — demo</title>
+    <link rel="stylesheet" href="/tokens.css" />
+    <script type="module" src="/src/index.ts"></script>
+    <style>
+      body {
+        font-family: var(--ui-font);
+        background: var(--ui-color-surface);
+        color: var(--ui-color-text);
+        line-height: var(--ui-leading);
+        margin: 0;
+        padding: var(--ui-space-6);
+      }
+      main {
+        max-inline-size: 52rem;
+        margin-inline: auto;
+        display: grid;
+        gap: var(--ui-space-6);
+      }
+      h1 {
+        text-wrap: balance;
+      }
+      h2 {
+        border-block-end: 1px solid var(--ui-color-border);
+        padding-block-end: var(--ui-space-2);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--ui-space-3);
+        align-items: center;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+        gap: var(--ui-space-4);
+      }
+      form {
+        display: grid;
+        gap: var(--ui-space-4);
+        max-inline-size: 28rem;
+      }
+      pre {
+        background: var(--ui-color-surface-raised);
+        border: 1px solid var(--ui-color-border);
+        border-radius: var(--ui-radius-md);
+        padding: var(--ui-space-4);
+        overflow-x: auto;
+      }
+      /* Consumer-side styling through the public hooks: parts + states. */
+      ui-button:state(loading) {
+        filter: saturate(0.7);
+      }
+      .wide-card {
+        /* Force a wide container to show the card's container query. */
+        grid-column: 1 / -1;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>@lit-ui/core</h1>
+      <p>
+        Standard custom elements, themed only by <code>--ui-*</code> tokens.
+        Toggle your OS color scheme — everything follows via
+        <code>light-dark()</code>.
+      </p>
+
+      <section>
+        <h2>ui-button</h2>
+        <div class="row">
+          <ui-button variant="primary">Primary</ui-button>
+          <ui-button variant="ghost">Ghost</ui-button>
+          <ui-button variant="danger">Danger</ui-button>
+          <ui-button variant="primary" size="sm">Small</ui-button>
+          <ui-button variant="primary" size="lg">Large</ui-button>
+          <ui-button variant="primary" disabled>Disabled</ui-button>
+          <ui-button id="loading-btn" variant="primary">Click to load</ui-button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Form participation (ui-input + ui-select)</h2>
+        <p>
+          Native <code>&lt;form&gt;</code>, custom controls. Submit dumps
+          <code>new FormData(form)</code> — proving ElementInternals form
+          association. Invalid fields block submit and show
+          <code>:user-invalid</code> styling after interaction.
+        </p>
+        <form id="signup">
+          <ui-input name="email" type="email" label="Email" required pattern=".+@.+\..+">
+            <span slot="help">We never share it.</span>
+            <span slot="error">Enter a valid email address.</span>
+          </ui-input>
+          <ui-input name="username" label="Username" required minlength="3">
+            <span slot="help">At least 3 characters.</span>
+            <span slot="error">Usernames need 3+ characters.</span>
+          </ui-input>
+          <ui-select name="plan" label="Plan" required placeholder="Pick a plan">
+            <option value="free">Free — $0</option>
+            <option value="pro">Pro — $12/mo</option>
+            <option value="team">Team — $48/mo</option>
+            <option value="enterprise" disabled>Enterprise (soon)</option>
+          </ui-select>
+          <div class="row">
+            <ui-button type="submit">Sign up</ui-button>
+            <ui-button type="reset" variant="ghost">Reset</ui-button>
+          </div>
+        </form>
+        <pre id="formdata-dump">FormData will appear here after submit.</pre>
+      </section>
+
+      <section>
+        <h2>ui-dialog</h2>
+        <div class="row">
+          <ui-button id="open-dialog" variant="ghost">Open modal</ui-button>
+          <ui-button id="open-dismissable" variant="ghost">
+            Open light-dismiss modal
+          </ui-button>
+        </div>
+        <ui-dialog id="dialog">
+          <span slot="header">Native top layer</span>
+          <p>
+            This is a real <code>&lt;dialog&gt;</code>: focus trapped, page
+            inert, Escape closes, backdrop styleable via
+            <code>ui-dialog::part(dialog)::backdrop</code>.
+          </p>
+          <ui-button slot="footer" variant="ghost" id="dialog-cancel">Cancel</ui-button>
+          <ui-button slot="footer" id="dialog-ok">Confirm</ui-button>
+        </ui-dialog>
+        <ui-dialog id="dismissable" light-dismiss>
+          <span slot="header">Light dismiss</span>
+          <p>Click the backdrop to close (<code>closedby="any"</code> opt-in).</p>
+        </ui-dialog>
+        <p id="dialog-result"></p>
+      </section>
+
+      <section>
+        <h2>ui-card (container-query responsive)</h2>
+        <div class="cards">
+          <ui-card>
+            <span slot="header">Narrow card</span>
+            <p>Padding is compact because this card is under 30rem wide.</p>
+            <ui-button slot="footer" size="sm" variant="ghost">Action</ui-button>
+          </ui-card>
+          <ui-card>
+            <img
+              slot="media"
+              alt="Placeholder gradient"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='oklch(67%25 0.165 262)'/%3E%3C/svg%3E"
+            />
+            <span slot="header">Media card</span>
+            <p>The media slot is full-bleed with a 16 / 9 aspect ratio.</p>
+          </ui-card>
+          <ui-card class="wide-card">
+            <span slot="header">Wide card</span>
+            <p>
+              Same component, wider container: the card's own container query
+              switches the regions to roomier padding. Resize the window and
+              watch it respond to its container, not the viewport.
+            </p>
+            <ui-button slot="footer" size="sm">Primary</ui-button>
+          </ui-card>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      // Loading-state demo — ElementInternals custom state.
+      const loadingBtn = document.getElementById('loading-btn');
+      loadingBtn.addEventListener('click', () => {
+        loadingBtn.loading = true;
+        setTimeout(() => (loadingBtn.loading = false), 1500);
+      });
+
+      // FormData dump — proves native form participation of FACE controls.
+      const form = document.getElementById('signup');
+      const dump = document.getElementById('formdata-dump');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        dump.textContent = [...data.entries()]
+          .map(([key, value]) => `${key} = ${JSON.stringify(value)}`)
+          .join('\n');
+      });
+
+      // Dialogs.
+      const dialog = document.getElementById('dialog');
+      const result = document.getElementById('dialog-result');
+      document.getElementById('open-dialog').addEventListener('click', () => dialog.showModal());
+      document.getElementById('dialog-cancel').addEventListener('click', () => dialog.close('cancel'));
+      document.getElementById('dialog-ok').addEventListener('click', () => dialog.close('confirm'));
+      dialog.addEventListener('ui-close', (event) => {
+        result.textContent = `Dialog closed with returnValue: "${event.detail.returnValue}"`;
+      });
+      const dismissable = document.getElementById('dismissable');
+      document
+        .getElementById('open-dismissable')
+        .addEventListener('click', () => dismissable.showModal());
+
+      // Typed events flowing up from the design system.
+      document.addEventListener('ui-change', (event) => {
+        console.log('ui-change from', event.target.tagName, event.detail);
+      });
+    </script>
+  </body>
+</html>
