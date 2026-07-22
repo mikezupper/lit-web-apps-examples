@@ -33,17 +33,12 @@ body {
   line-height: 1.6;
 }
 
-/* Hide not-yet-defined islands' unstyled flash is unnecessary — they're
-   server-rendered with styles in their declarative shadow roots. This rule
-   guards any FUTURE client-only elements. */
-:not(:defined) {
-  visibility: hidden;
-}
-/* Islands are pre-rendered with DSD — keep them visible before definition. */
-theme-toggle:not(:defined),
-docs-search:not(:defined) {
-  visibility: visible;
-}
+/* NEVER use a blanket :not(:defined){visibility:hidden} rule in an SSR/SSG
+   app: every element here (pages AND islands) is server-rendered with
+   Declarative Shadow DOM — fully painted before, or entirely without, its
+   definition loading. Page definitions intentionally never ship, so a
+   blanket rule would hide the whole site. If a future CLIENT-only element
+   needs a FOUC guard, scope it: my-widget:not(:defined) { … } */
 
 .site-header {
   display: flex;

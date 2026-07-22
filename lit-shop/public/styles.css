@@ -54,14 +54,15 @@
   ::selection { background: color-mix(in oklch, var(--brand) 30%, transparent); }
   a { color: var(--brand); }
 
-  /* Avoid FOUC for client-only elements while their definitions load… */
-  :not(:defined) { visibility: hidden; }
-  /* …but islands arrive server-rendered with Declarative Shadow DOM:
-     they are fully painted before their definitions load. Keep them visible. */
-  cart-badge:not(:defined),
-  shop-search:not(:defined),
-  add-to-cart:not(:defined) {
-    visibility: visible;
+  /* Hide only CLIENT-rendered page elements until their modules load.
+     NEVER use a blanket :not(:defined) rule in an SSR/SSG app: prerendered
+     pages (home-page, product-page, …) are fully painted via Declarative
+     Shadow DOM but their definitions intentionally never ship to the client,
+     so a blanket rule hides them permanently. CSR pages below are empty
+     until defined, so this is a no-op guard, scoped for safety. */
+  cart-page:not(:defined),
+  checkout-page:not(:defined) {
+    visibility: hidden;
   }
 }
 
