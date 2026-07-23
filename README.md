@@ -11,7 +11,7 @@
 [![Vitest](https://img.shields.io/badge/tests-74%20passing-6e9f18?logo=vitest&logoColor=white)](#running-the-test-suites)
 [![Meta-frameworks](https://img.shields.io/badge/meta--frameworks-0-success)](https://lit.dev/)
 [![Web Components](https://img.shields.io/badge/Web%20Components-standards--based-29abe2?logo=webcomponentsdotorg&logoColor=white)](https://developer.mozilla.org/docs/Web/API/Web_components)
-[![License: MIT](https://img.shields.io/github/license/mikezupper/lit-web-apps-examples?color=blue)](LICENSE)
+[![License](https://img.shields.io/badge/license-CC_BY_4.0-lightgrey)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/mikezupper/lit-web-apps-examples)](https://github.com/mikezupper/lit-web-apps-examples/commits/main)
 [![Repo stars](https://img.shields.io/github/stars/mikezupper/lit-web-apps-examples?style=flat&logo=github)](https://github.com/mikezupper/lit-web-apps-examples/stargazers)
 
@@ -171,4 +171,4 @@ These examples are the companion to [**lit-web-apps-skill**](https://github.com/
 
 ## License
 
-[MIT](LICENSE) © Mike Zupper
+Text, markup, and code licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Mike Zupper.
