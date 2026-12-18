@@ -62,7 +62,7 @@ One route table, three modes: `/` and `/category/:slug` prerender at build (SSG)
 
 ## Getting started
 
-**Prerequisites:** Node.js ≥ 20 (developed and verified on Node 24) and npm. No global tools needed.
+**Prerequisites:** Node.js ≥ 22.12 (required by Hono 5 and Vitest 5; last verified on Node 26) and npm. No global tools needed.
 
 Each app is **standalone** — its own `package.json`, lockfile, and `node_modules`. There are no workspaces and no root install; this keeps every example copy-pasteable as a project seed.
 
@@ -167,7 +167,7 @@ Each app's own README goes deeper: the exact claims it proves, architecture note
 
 ## Relationship to the skill
 
-These examples are the companion to [**lit-web-apps-skill**](https://github.com/mikezupper/lit-web-apps-skill) — an agent skill (for Claude Code and compatible tools) encoding the full methodology: pinned stack decisions, golden rules, and thirteen reference guides. Install the skill and an AI agent can build apps like these; findings from building *these* apps flowed back into the skill as fixes. Keep both repos in sync: when the skill's quarterly audit lands breaking updates (labs graduations, API changes), rebuild the affected examples against it.
+These examples are the companion to [**lit-web-apps-skill**](https://github.com/mikezupper/lit-web-apps-skill) — an agent skill (for Claude Code and compatible tools) encoding the full methodology: pinned stack decisions, golden rules, and thirteen reference guides. Install the skill and an AI agent can build apps like these; findings from building *these* apps flowed back into the skill as fixes. Keep both repos in sync: when the skill's quarterly audit lands breaking updates (labs graduations, API changes), rebuild the affected examples against it. Each rebuild is recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
